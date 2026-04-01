@@ -1,0 +1,23 @@
+name: circle_utils
+description: A flutter plugin for circle utility operations in Android.
+version: 3.1.2
+homepage: https://github.com/razzz920/circle_utils
+
+environment:
+  sdk: ">=2.12.0 <3.0.0"
+  flutter: ">=1.20.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.az.circle_utils
+        pluginClass: CircleUtilsPlugin
