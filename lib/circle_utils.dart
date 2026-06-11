@@ -15,18 +15,19 @@ List<String> _verifiedApps = [
   AppTarget.axisPay.packageName,
   AppTarget.barodaPay.packageName,
   AppTarget.bhim.packageName,
-  AppTarget.centUpi.packageName,
+  AppTarget.cent.packageName,
   AppTarget.cointab.packageName,
-  AppTarget.corpUpi.packageName,
-  AppTarget.dcbUpi.packageName,
+  AppTarget.corp.packageName,
+  AppTarget.dcb.packageName,
   AppTarget.finoBPay.packageName,
   AppTarget.freecharge.packageName,
   AppTarget.googlePay.packageName,
   AppTarget.iMobileICICI.packageName,
   AppTarget.indusPay.packageName,
   AppTarget.khaaliJeb.packageName,
-  AppTarget.mahaUpi.packageName,
+  AppTarget.maha.packageName,
   AppTarget.mobikwik.packageName,
+  AppTarget.navi.packageName,
   AppTarget.orientalPay.packageName,
   AppTarget.paytm.packageName,
   AppTarget.paywiz.packageName,
@@ -36,26 +37,26 @@ List<String> _verifiedApps = [
   AppTarget.yesPay.packageName,
 ];
 
-List<String> _appsReturningNoTxnId = [
+List<String> _appsReturningNoId = [
   AppTarget.miPayGlobal.packageName,
   AppTarget.miPayXiaomi.packageName,
   AppTarget.hsbcSimplyPay.packageName,
 ];
 
 List<String> _nonVerifiedApps = [
-  AppTarget.trueCallerUPI.packageName,
-  AppTarget.boiUpi.packageName,
-  AppTarget.csbUpi.packageName,
-  AppTarget.cubUpi.packageName,
+  AppTarget.trueCaller.packageName,
+  AppTarget.boi.packageName,
+  AppTarget.csb.packageName,
+  AppTarget.cub.packageName,
   AppTarget.digibank.packageName,
-  AppTarget.equitasUpi.packageName,
+  AppTarget.equitas.packageName,
   AppTarget.kotak.packageName,
   AppTarget.payZapp.packageName,
   AppTarget.pnb.packageName,
   AppTarget.rblPay.packageName,
   AppTarget.realmePaySa.packageName,
-  AppTarget.unitedUpiPay.packageName,
-  AppTarget.vijayaUpi.packageName,
+  AppTarget.unitedPay.packageName,
+  AppTarget.vijaya.packageName,
 ];
 
 // This is the main class.
@@ -68,13 +69,18 @@ class CircleHelper {
 
   /// This method will return the [List] of all apps in users device which can handle intents as [AppTarget]
   Future<List<AppTarget>> getAllApps({
-    /// Is it necessary for the requested app to return Transaction ID on completion of transaction.
+    /// Is it necessary for the requested app to return result ID on completion of action.
     /// Defaults to true
-    bool mandatoryTransactionId = true,
+    bool mandatoryResultId = true,
 
     /// Set this to true if you want to include the non-verified apps in the list too.
     /// It is recommended to set this to false for production.
     bool allowNonVerifiedApps = false,
+
+    /// Set this to true to return ALL apps detected by the system that can
+    /// handle the intent, regardless of whether they are in the predefined lists.
+    /// Bypasses the whitelist filter entirely.
+    bool allowAllApps = false,
 
     /// Pass the [AppTarget]s that you want to support.
     /// Only these apps will be returned if they are installed on user device while others will be dropped.
@@ -82,7 +88,7 @@ class CircleHelper {
   }) async {
     List<Map>? apps;
     try {
-      apps = await _channel.invokeListMethod<Map>('getAllUpiApps');
+      apps = await _channel.invokeListMethod<Map>('getAllApps');
     } on PlatformException catch (e) {
       switch (e.code) {
         case "activity_missing":
@@ -92,6 +98,14 @@ class CircleHelper {
       }
     }
     List<AppTarget> targetApps = [];
+
+    if (allowAllApps) {
+      apps!.forEach((app) {
+        targetApps.add(AppTarget.fromMap(Map<String, dynamic>.from(app)));
+      });
+      return targetApps;
+    }
+
     List<String> _validApps;
     if (includeOnly != null && includeOnly.length > 0) {
       _validApps = [];
@@ -101,8 +115,8 @@ class CircleHelper {
       if (allowNonVerifiedApps) {
         _validApps.addAll(_nonVerifiedApps);
       }
-      if (!mandatoryTransactionId) {
-        _validApps.addAll(_appsReturningNoTxnId);
+      if (!mandatoryResultId) {
+        _validApps.addAll(_appsReturningNoId);
       }
     }
     apps!.forEach((app) {
@@ -113,70 +127,67 @@ class CircleHelper {
     return targetApps;
   }
 
-  /// This method is used to initiate a transaction with given parameters.
-  Future<ActionResult> startTransaction({
+  /// This method is used to initiate an action with given parameters.
+  Future<ActionResult> startAction({
     /// app refers to app name provided using [AppTarget] class.
     required AppTarget app,
 
-    /// receiverUpiId is the ID of the Payee (who will receive the money).
-    required String receiverUpiId,
+    /// targetId is the ID of the target (who will receive the value).
+    required String targetId,
 
-    /// receiverName is the name of the Payee
-    required String receiverName,
+    /// targetName is the name of the target
+    required String targetName,
 
-    /// transactionRefId is a unique literal which you can use to find the transaction later easily.
-    required String transactionRefId,
+    /// refId is a unique literal which you can use to find the action later easily.
+    required String refId,
 
-    /// transactionNote provides short description of transaction.
-    String? transactionNote,
+    /// note provides short description of action.
+    String? note,
 
-    /// amount is the actual amount in decimal format (in INR by default) that should be paid.
-    /// amount = 0 if you want user to enter the amount.
-    double amount = 1,
+    /// value is the actual value in decimal format (in INR by default) that should be sent.
+    /// value = 0 if you want user to enter the value.
+    double value = 1,
 
-    /// If true allows user to enter the amount
-    bool flexibleAmount = false,
+    /// If true allows user to enter the value
+    bool flexibleValue = false,
 
-    /// currency refers to the currency code. Currently only "INR" is supported.
-    String currency = "INR",
+    /// unit refers to the unit code. Currently only "INR" is supported.
+    String unit = "INR",
 
-    /// url when used, MUST BE related to the particular transaction.
-    String? url,
-
-    /// Payee merchant code. If present then needs to be passed as it is.
-    String? merchantId,
+    /// Target source code. If present then needs to be passed as it is.
+    String? sourceId,
   }) {
-    if (receiverUpiId.split("@").length != 2) {
+    if (targetId.split("@").length != 2) {
       return Future.error(CircleInvalidParametersException("Incorrect ID provided"));
     }
 
-    if (amount < 1 || amount > 100000) {
+    if (value < 1 || value > 100000) {
       return Future.error(
         CircleInvalidParametersException(
-          "Incorrect amount provided. Range is between 1 to 1,00,000",
+          "Incorrect value provided. Range is between 1 to 1,00,000",
         ),
       );
     }
 
-    if (!RegExp(r'^\d{1,}(\.\d{0,2})?$').hasMatch(amount.toString())) {
+    if (!RegExp(r'^\d{1,}(\.\d{0,2})?$').hasMatch(value.toString())) {
       return Future.error(CircleInvalidParametersException(
-        "Incorrect amount format. Make sure to use only two digits after decimal",
+        "Incorrect value format. Make sure to use only two digits after decimal",
       ));
     }
 
-    if (currency != "INR") {
+    if (unit != "INR") {
       return Future.error(CircleInvalidParametersException("Only INR is currently supported"));
     }
 
-    return _channel.invokeMethod('startTransaction', {
+    return _channel.invokeMethod('startAction', {
       "app": app.packageName,
-      'receiverUpiId': receiverUpiId,
-      'receiverName': receiverName,
-      'transactionRefId': transactionRefId,
-      'transactionNote': transactionNote,
-      'amount': flexibleAmount ? '' : amount.toString(),
-      'currency': currency,
-      'merchantId': merchantId,
+      'targetId': targetId,
+      'targetName': targetName,
+      'refId': refId,
+      'note': note,
+      'value': flexibleValue ? '' : value.toString(),
+      'unit': unit,
+      'sourceId': sourceId,
     }).then((response) {
       return ActionResult(response);
     }).catchError((e) {

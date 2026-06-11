@@ -9,16 +9,16 @@ enum _ValidTargets {
 //  bandhanUpi,
   barodaPay,
   bhim,
-  boiUpi,
+  boi,
 //  candi,
-  centUpi,
+  cent,
   cointab,
-  corpUpi,
-  csbUpi,
-  cubUpi,
+  corp,
+  csb,
+  cub,
   digibank,
-  dcbUpi,
-  equitasUpi,
+  dcb,
+  equitas,
   finoBPay,
   freecharge,
   googlePay,
@@ -27,15 +27,16 @@ enum _ValidTargets {
 //  indianBankUpi,
   indusPay,
 //  jetPay,
-  kblUpi,
+  kbl,
   khaaliJeb,
   kotak,
 //  kvbUpay,
 //  lvbUpaay,
-  mahaUpi,
+  maha,
   miPayGlobal,
   miPayXiaomi,
   mobikwik,
+  navi,
   orientalPay,
   paytm,
   paywiz,
@@ -47,11 +48,11 @@ enum _ValidTargets {
   realmePaySa,
   sbiPay,
 //  syndUpi,
-  trueCallerUpi,
+  trueCaller,
 //  ucoUpi,
 //  ultraCash,
-  unitedUpiPay,
-  vijayaUpi,
+  unitedPay,
+  vijaya,
   yesPay,
 }
 
@@ -84,34 +85,34 @@ class AppTarget {
   static AppTarget bhim = AppTarget._fromEnum(_ValidTargets.bhim);
 
   /// BHIM BOI(Bank of India Official): com.infra.boiupi
-  static AppTarget boiUpi = AppTarget._fromEnum(_ValidTargets.boiUpi);
+  static AppTarget boi = AppTarget._fromEnum(_ValidTargets.boi);
 
 //  /// CANDI-Mobile Banking App!(CANARA BANK): com.canarabank.mobility
 //  static AppTarget candi = AppTarget._fromEnum(_ValidTargets.candi);
 
   /// BHIM Cent(CENTRAL BANK OF INDIA): com.infrasofttech.centralbankupi
-  static AppTarget centUpi = AppTarget._fromEnum(_ValidTargets.centUpi);
+  static AppTarget cent = AppTarget._fromEnum(_ValidTargets.cent);
 
   /// Cointab: in.cointab.app
   static AppTarget cointab = AppTarget._fromEnum(_ValidTargets.cointab);
 
   /// BHIM CORP(Corporation Bank): com.lcode.corpupi
-  static AppTarget corpUpi = AppTarget._fromEnum(_ValidTargets.corpUpi);
+  static AppTarget corp = AppTarget._fromEnum(_ValidTargets.corp);
 
   /// BHIM CSB(CSB Bank Ltd): com.lcode.csbupi
-  static AppTarget csbUpi = AppTarget._fromEnum(_ValidTargets.csbUpi);
+  static AppTarget csb = AppTarget._fromEnum(_ValidTargets.csb);
 
   ///BHIM CUB(CITY UNION BANK LTD): com.cub.wallet.gui
-  static AppTarget cubUpi = AppTarget._fromEnum(_ValidTargets.cubUpi);
+  static AppTarget cub = AppTarget._fromEnum(_ValidTargets.cub);
 
   ///digibank(DBS Bank India): com.dbs.in.digitalbank
   static AppTarget digibank = AppTarget._fromEnum(_ValidTargets.digibank);
 
   /// BHIM DCB Bank(DCB Bank): com.olive.dcb.upi
-  static AppTarget dcbUpi = AppTarget._fromEnum(_ValidTargets.dcbUpi);
+  static AppTarget dcb = AppTarget._fromEnum(_ValidTargets.dcb);
 
   /// BHIM Equitas(Equitas Small Finance Bank Ltd): com.equitasbank.upi
-  static AppTarget equitasUpi = AppTarget._fromEnum(_ValidTargets.equitasUpi);
+  static AppTarget equitas = AppTarget._fromEnum(_ValidTargets.equitas);
 
   /// Fino BPay(Fino Payments Bank): com.finopaytech.bpayfino
   static AppTarget finoBPay = AppTarget._fromEnum(_ValidTargets.finoBPay);
@@ -138,7 +139,7 @@ class AppTarget {
 //  static AppTarget jetPay = AppTarget._fromEnum(_ValidTargets.jetPay);
 
 //  /// BHIM KBL(KARNATAKA BANK): com.lcode.smartz
-//  static AppTarget kblUpi = AppTarget._fromEnum(_ValidTargets.kblUpi);
+//  static AppTarget kbl = AppTarget._fromEnum(_ValidTargets.kbl);
 
   /// KhaaliJeb: com.khaalijeb.inkdrops
   static AppTarget khaaliJeb = AppTarget._fromEnum(_ValidTargets.khaaliJeb);
@@ -153,7 +154,7 @@ class AppTarget {
 //  static AppTarget lvbUpaay = AppTarget._fromEnum(_ValidTargets.lvbUpaay);
 
   /// BHIM Maha(Bank of Maharashtra): com.infrasofttech.mahaupi
-  static AppTarget mahaUpi = AppTarget._fromEnum(_ValidTargets.mahaUpi);
+  static AppTarget maha = AppTarget._fromEnum(_ValidTargets.maha);
 
   /// Mi Pay(Non Xiaomi devices): com.mipay.in.wallet (From Play Store)
   static AppTarget miPayGlobal = AppTarget._fromEnum(_ValidTargets.miPayGlobal);
@@ -163,6 +164,9 @@ class AppTarget {
 
   /// Mobikwik: com.mobikwik_new
   static AppTarget mobikwik = AppTarget._fromEnum(_ValidTargets.mobikwik);
+
+  /// Navi(Navi Limited): com.naviapp
+  static AppTarget navi = AppTarget._fromEnum(_ValidTargets.navi);
 
   /// BHIM Oriental Pay(Oriental Bank of Commerce): com.mgs.obcbank
   static AppTarget orientalPay = AppTarget._fromEnum(_ValidTargets.orientalPay);
@@ -198,7 +202,7 @@ class AppTarget {
 //  static AppTarget syndUpi = AppTarget._fromEnum(_ValidTargets.syndUpi);
 
   /// Truecaller(True Software Scandinavia AB): com.truecaller
-  static AppTarget trueCallerUPI = AppTarget._fromEnum(_ValidTargets.trueCallerUpi);
+  static AppTarget trueCaller = AppTarget._fromEnum(_ValidTargets.trueCaller);
 
 //  /// BHIM UCO(UCO BANK): com.lcode.ucoupi
 //  static AppTarget ucoUpi = AppTarget._fromEnum(_ValidTargets.ucoUpi);
@@ -207,16 +211,16 @@ class AppTarget {
 //  static AppTarget ultraCash = AppTarget._fromEnum(_ValidTargets.ultraCash);
 
   ///BHIM United Pay(United Bank of India): com.fss.unbipsp
-  static AppTarget unitedUpiPay = AppTarget._fromEnum(_ValidTargets.unitedUpiPay);
+  static AppTarget unitedPay = AppTarget._fromEnum(_ValidTargets.unitedPay);
 
   /// BHIM VIJAYA App(Vijaya Bank): com.fss.vijayapsp
-  static AppTarget vijayaUpi = AppTarget._fromEnum(_ValidTargets.vijayaUpi);
+  static AppTarget vijaya = AppTarget._fromEnum(_ValidTargets.vijaya);
 
   /// BHIM YES PAY(Yes Bank Limited): com.YesBank
   static AppTarget yesPay = AppTarget._fromEnum(_ValidTargets.yesPay);
   // ---------------------------End of pre-defined Apps---------------------------------
 
-  /// app is the package name of the app. Pass this in [app] argument of [startTransaction]
+  /// app is the package name of the app. Pass this in [app] argument of [startAction]
   late String packageName;
 
   /// This is the app name for display purpose
@@ -262,25 +266,25 @@ class AppTarget {
         return 'Baroda Pay';
       case _ValidTargets.bhim:
         return 'BHIM';
-      case _ValidTargets.boiUpi:
+      case _ValidTargets.boi:
         return 'BOI UPI';
 //      case _ValidTargets.candi:
 //        return 'CANDI';
-      case _ValidTargets.centUpi:
+      case _ValidTargets.cent:
         return 'Cent UPI';
       case _ValidTargets.cointab:
         return 'Cointab';
-      case _ValidTargets.corpUpi:
+      case _ValidTargets.corp:
         return 'CORP UPI';
-      case _ValidTargets.csbUpi:
+      case _ValidTargets.csb:
         return 'CSB UPI';
-      case _ValidTargets.cubUpi:
+      case _ValidTargets.cub:
         return "CUB UPI";
       case _ValidTargets.digibank:
         return "Digibank UPI";
-      case _ValidTargets.dcbUpi:
+      case _ValidTargets.dcb:
         return 'DCB UPI';
-      case _ValidTargets.equitasUpi:
+      case _ValidTargets.equitas:
         return "Equitas UPI";
       case _ValidTargets.finoBPay:
         return 'Fino BPay';
@@ -298,7 +302,7 @@ class AppTarget {
         return 'IndusPay';
 //      case _ValidTargets.jetPay:
 //        return 'JetPay';
-      case _ValidTargets.kblUpi:
+      case _ValidTargets.kbl:
         return 'KBL UPI';
       case _ValidTargets.khaaliJeb:
         return 'KhaaliJeb';
@@ -308,13 +312,15 @@ class AppTarget {
 //        return 'KVB Upay';
 //      case _ValidTargets.lvbUpaay:
 //        return 'LVB Upaay';
-      case _ValidTargets.mahaUpi:
+      case _ValidTargets.maha:
         return 'MahaUPI';
       case _ValidTargets.miPayGlobal:
       case _ValidTargets.miPayXiaomi:
         return 'MiPay';
       case _ValidTargets.mobikwik:
         return 'Mobikwik';
+      case _ValidTargets.navi:
+        return 'Navi';
       case _ValidTargets.orientalPay:
         return 'Oriental Pay';
       case _ValidTargets.paytm:
@@ -337,15 +343,15 @@ class AppTarget {
         return 'SBI Pay';
 //      case _ValidTargets.syndUpi:
 //        return 'SyndUPI';
-      case _ValidTargets.trueCallerUpi:
+      case _ValidTargets.trueCaller:
         return 'Truecaller';
 //      case _ValidTargets.ucoUpi:
 //        return 'UCO UPI';
 //      case _ValidTargets.ultraCash:
 //        return 'UltraCash';
-      case _ValidTargets.unitedUpiPay:
+      case _ValidTargets.unitedPay:
         return "United UPI Pay";
-      case _ValidTargets.vijayaUpi:
+      case _ValidTargets.vijaya:
         return 'Vijaya UPI';
       case _ValidTargets.yesPay:
         return 'Yes Pay';
@@ -372,25 +378,25 @@ class AppTarget {
         return 'com.bankofbaroda.upi';
       case _ValidTargets.bhim:
         return 'in.org.npci.upiapp';
-      case _ValidTargets.boiUpi:
+      case _ValidTargets.boi:
         return 'com.infra.boiupi';
 //      case _ValidTargets.candi:
 //        return 'com.canarabank.mobility';
-      case _ValidTargets.centUpi:
+      case _ValidTargets.cent:
         return 'com.infrasofttech.centralbankupi';
       case _ValidTargets.cointab:
         return 'in.cointab.app';
-      case _ValidTargets.corpUpi:
+      case _ValidTargets.corp:
         return 'com.lcode.corpupi';
-      case _ValidTargets.csbUpi:
+      case _ValidTargets.csb:
         return 'com.lcode.csbupi';
-      case _ValidTargets.cubUpi:
+      case _ValidTargets.cub:
         return "com.cub.wallet.gui";
       case _ValidTargets.digibank:
         return "com.dbs.in.digitalbank";
-      case _ValidTargets.dcbUpi:
+      case _ValidTargets.dcb:
         return 'com.olive.dcb.upi';
-      case _ValidTargets.equitasUpi:
+      case _ValidTargets.equitas:
         return "com.equitasbank.upi";
       case _ValidTargets.finoBPay:
         return 'com.finopaytech.bpayfino';
@@ -408,7 +414,7 @@ class AppTarget {
         return 'com.mgs.induspsp';
 //      case _ValidTargets.jetPay:
 //        return 'com.finacus.jetpay';
-      case _ValidTargets.kblUpi:
+      case _ValidTargets.kbl:
         return 'com.lcode.smartz';
       case _ValidTargets.khaaliJeb:
         return 'com.khaalijeb.inkdrops';
@@ -418,7 +424,7 @@ class AppTarget {
 //        return 'com.mycompany.kvb';
 //      case _ValidTargets.lvbUpaay:
 //        return 'com.lvbank.upaay';
-      case _ValidTargets.mahaUpi:
+      case _ValidTargets.maha:
         return 'com.infrasofttech.mahaupi';
       case _ValidTargets.miPayGlobal:
         return 'com.mipay.in.wallet';
@@ -426,6 +432,8 @@ class AppTarget {
         return 'com.mipay.wallet.in';
       case _ValidTargets.mobikwik:
         return 'com.mobikwik_new';
+      case _ValidTargets.navi:
+        return 'com.naviapp';
       case _ValidTargets.orientalPay:
         return 'com.mgs.obcbank';
       case _ValidTargets.paytm:
@@ -448,15 +456,15 @@ class AppTarget {
         return 'com.sbi.upi';
 //      case _ValidTargets.syndUpi:
 //        return 'com.fisglobal.syndicateupi.app';
-      case _ValidTargets.trueCallerUpi:
+      case _ValidTargets.trueCaller:
         return 'com.truecaller';
 //      case _ValidTargets.ucoUpi:
 //        return 'com.lcode.ucoupi';
 //      case _ValidTargets.ultraCash:
 //        return 'com.ultracash.payment.customer';
-      case _ValidTargets.unitedUpiPay:
+      case _ValidTargets.unitedPay:
         return "com.fss.unbipsp";
-      case _ValidTargets.vijayaUpi:
+      case _ValidTargets.vijaya:
         return 'com.fss.vijayapsp';
       case _ValidTargets.yesPay:
         return 'com.YesBank';

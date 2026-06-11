@@ -14,7 +14,7 @@ class CircleAppNotInstalledException extends _CircleException {
 }
 
 class CircleInvalidParametersException extends _CircleException {
-  CircleInvalidParametersException([String message = "Incorrect parameters provided for transaction"])
+  CircleInvalidParametersException([String message = "Incorrect parameters provided for action"])
       : super(message, "INVALID_PARAMETERS");
 }
 
@@ -25,7 +25,7 @@ class CircleNullResponseException extends _CircleException {
 
 class CircleUserCancelledException extends _CircleException {
   CircleUserCancelledException()
-      : super("User cancelled the transaction by pressing back button", "USER_CANCELLED");
+      : super("User cancelled the action by pressing back button", "USER_CANCELLED");
 }
 
 class CircleActivityMissingException extends _CircleException {

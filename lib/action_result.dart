@@ -1,22 +1,22 @@
 // Class to process the response of a request.
 class ActionResult {
-  /// It is the Transaction ID from the response.
-  String? transactionId;
+  /// It is the action ID from the response.
+  String? actionId;
 
-  /// responseCode is the Response code. You don't particularly need to use this.
-  String? responseCode;
+  /// code is the Response code. You don't particularly need to use this.
+  String? code;
 
-  /// approvalRefNo is the Approval reference number (beneficiary).
+  /// approvalRef is the Approval reference number (target).
   /// It is optional. You may receive it as null.
-  String? approvalRefNo;
+  String? approvalRef;
 
-  /// status gives the status of Transaction.
+  /// status gives the status of the action.
   /// There are three approved status: success, failure, submitted.
   /// DO NOT use the string directly. Instead use [ActionStatus]
   String? status;
 
-  /// txnRef gives the Transaction Reference ID passed in input.
-  String? transactionRefId;
+  /// refId gives the action reference ID passed in input.
+  String? refId;
 
   ActionResult(String responseString) {
     List<String> _parts = responseString.split('&');
@@ -24,11 +24,11 @@ class ActionResult {
       String key = _parts[i].split('=')[0];
       String value = _parts[i].split('=')[1];
       if (key.toLowerCase() == "txnid") {
-        transactionId = _getValue(value);
+        actionId = _getValue(value);
       } else if (key.toLowerCase() == "responsecode") {
-        responseCode = _getValue(value);
+        code = _getValue(value);
       } else if (key.toLowerCase() == "approvalrefno") {
-        approvalRefNo = _getValue(value);
+        approvalRef = _getValue(value);
       } else if (key.toLowerCase() == "status") {
         if (value.toLowerCase().contains("success"))
           status = "success";
@@ -39,7 +39,7 @@ class ActionResult {
         else
           status = "other";
       } else if (key.toLowerCase() == "txnref") {
-        transactionRefId = _getValue(value);
+        refId = _getValue(value);
       }
     }
   }
@@ -58,16 +58,16 @@ class ActionResult {
   }
 }
 
-// This class is to match the status of transaction.
+// This class is to match the status of an action.
 // It is advised to use this class to compare the status rather than doing string comparison.
 class ActionStatus {
-  /// SUCCESS occurs when transaction completes successfully.
+  /// SUCCESS occurs when action completes successfully.
   static const String SUCCESS = 'success';
 
-  /// SUBMITTED occurs when transaction remains in pending state.
+  /// SUBMITTED occurs when action remains in pending state.
   static const String SUBMITTED = 'submitted';
 
-  /// FAILURE occurs when transaction fails or user cancels it in the middle.
+  /// FAILURE occurs when action fails or user cancels it in the middle.
   static const String FAILURE = 'failure';
 
   /// In case status is not any of the three accepted value (by chance).

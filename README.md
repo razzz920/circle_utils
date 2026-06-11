@@ -11,19 +11,19 @@ import 'package:circle_utils/circle_utils.dart';
 final circleHelper = CircleHelper();
 List<AppTarget> apps = await circleHelper.getAllApps();
 
-// Start a transaction
-ActionResult response = await circleHelper.startTransaction(
+// Start an action
+ActionResult response = await circleHelper.startAction(
   app: apps[0],
-  receiverUpiId: 'receiver@upi',
-  receiverName: 'Receiver Name',
-  transactionRefId: 'TXN_REF_001',
-  transactionNote: 'Transaction Note',
-  amount: 100.00,
+  targetId: 'target@upi',
+  targetName: 'Target Name',
+  refId: 'REF_001',
+  note: 'Action Note',
+  value: 100.00,
 );
 
 // Check status
 if (response.status == ActionStatus.SUCCESS) {
-  // Transaction successful
+  // Action successful
 }
 ```
 

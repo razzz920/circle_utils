@@ -49,17 +49,17 @@ public class CircleUtilsPlugin implements FlutterPlugin, MethodCallHandler, Acti
     @Override
     public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
         finalResult = result;
-        if (call.method.equals("startTransaction")) {
-            startTransaction(call);
-        } else if (call.method.equals("getAllUpiApps")) {
-            getAllUpiApps();
+        if (call.method.equals("startAction")) {
+            startAction(call);
+        } else if (call.method.equals("getAllApps")) {
+            getAllApps();
         } else {
             result.notImplemented();
         }
     }
 
     // Method to get all Apps on device who can handle intents.
-    private void getAllUpiApps() {
+    private void getAllApps() {
         List<Map<String, Object>> packages = new ArrayList<>();
         Intent intent = new Intent(Intent.ACTION_VIEW);
         String uriString = "upi://pay?pa=test@upi&pn=Test&tn=GetAllApps&am=10.00&cu=INR&mode=04";
@@ -116,7 +116,7 @@ public class CircleUtilsPlugin implements FlutterPlugin, MethodCallHandler, Acti
         return bmp;
     }
 
-    private void startTransaction(MethodCall call){
+    private void startAction(MethodCall call){
         resultReturned = false;
         String app;
 
@@ -126,26 +126,24 @@ public class CircleUtilsPlugin implements FlutterPlugin, MethodCallHandler, Acti
         } else {
             app = call.argument("app");
         }
-        String receiverUpiId = call.argument("receiverUpiId");
-        String receiverName = call.argument("receiverName");
-        String transactionRefId = call.argument("transactionRefId");
-        String transactionNote = call.argument("transactionNote");
-        String amount = call.argument("amount");
-        String currency = call.argument("currency");
-        String url = call.argument("url");
-        String merchantId = call.argument("merchantId");
+        String targetId = call.argument("targetId");
+        String targetName = call.argument("targetName");
+        String refId = call.argument("refId");
+        String note = call.argument("note");
+        String value = call.argument("value");
+        String unit = call.argument("unit");
+        String sourceId = call.argument("sourceId");
 
-        // Build the query and initiate the transaction.
+        // Build the query and initiate the action.
         try {
-            String uriString = "upi://pay?pa="+receiverUpiId+
-                    "&pn="+Uri.encode(receiverName)+
-                    "&am="+Uri.encode(amount);
-            if (transactionNote != null) uriString += "&tn=" + Uri.encode(transactionNote);
-            if (transactionRefId != null) uriString += "&tr=" + Uri.encode(transactionRefId);
-            if (currency == null) uriString += "&cu=INR";
-            else uriString += "&cu="+Uri.encode(currency);
-            if (url != null) uriString += "&url=" + Uri.encode(url);
-            if (merchantId != null) uriString += "&mc=" + Uri.encode(merchantId);
+            String uriString = "upi://pay?pa="+targetId+
+                    "&pn="+Uri.encode(targetName)+
+                    "&am="+Uri.encode(value);
+            if (note != null) uriString += "&tn=" + Uri.encode(note);
+            if (refId != null) uriString += "&tr=" + Uri.encode(refId);
+            if (unit == null) uriString += "&cu=INR";
+            else uriString += "&cu="+Uri.encode(unit);
+            if (sourceId != null) uriString += "&mc=" + Uri.encode(sourceId);
             uriString += "&mode=04";
 
             Uri uri = Uri.parse(uriString);
@@ -165,7 +163,7 @@ public class CircleUtilsPlugin implements FlutterPlugin, MethodCallHandler, Acti
         } catch (Exception ex) {
             resultReturned = true;
             Log.d(TAG, "" + ex);
-            finalResult.error("invalid_parameters", "Transaction parameters are invalid", null);
+            finalResult.error("invalid_parameters", "Action parameters are invalid", null);
         }
     }
 
@@ -225,8 +223,8 @@ public class CircleUtilsPlugin implements FlutterPlugin, MethodCallHandler, Acti
                     if (!resultReturned) finalResult.error("null_response", "No response received from app", null);
                 }
             } else {
-                Log.d(TAG, "Received NULL, User cancelled the transaction.");
-                if (!resultReturned) finalResult.error("user_canceled", "User canceled the transaction", null);
+                Log.d(TAG, "Received NULL, User cancelled the action.");
+                if (!resultReturned) finalResult.error("user_canceled", "User canceled the action", null);
             }
         }
         return true;

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(javac -d /tmp/javac_check android/src/main/java/com/az/circle_utils/CircleUtilsPlugin.java)",
+      "Bash(grep -v \"errors$\")"
+    ]
+  }
+}
